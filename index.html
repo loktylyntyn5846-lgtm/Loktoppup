@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loktopup MLBB</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Kantumruy Pro',sans-serif;
+}
+
+body{
+background:#ffe5ec;
+padding-bottom:100px;
+}
+
+.header{
+background:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-radius:0 0 25px 25px;
+position:sticky;
+top:0;
+z-index:100;
+box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+color:#ff4d88;
+}
+
+.telegram{
+background:#0088cc;
+color:white;
+padding:10px 15px;
+border-radius:50px;
+text-decoration:none;
+font-size:13px;
+font-weight:bold;
+}
+
+.container{
+max-width:500px;
+margin:auto;
+padding:15px;
+}
+
+.game-card{
+background:white;
+border-radius:25px;
+padding:15px;
+display:flex;
+gap:15px;
+align-items:center;
+margin-bottom:15px;
+}
+
+.game-card img{
+width:90px;
+height:90px;
+border-radius:20px;
+object-fit:cover;
+}
+
+.game-title{
+font-size:22px;
+font-weight:bold;
+color:#ff4d88;
+}
+
+.section{
+background:white;
+padding:20px;
+border-radius:25px;
+margin-bottom:15px;
+}
+
+.title{
+font-weight:bold;
+color:#ff4d88;
+margin-bottom:15px;
+font-size:18px;
+}
+
+.inputs{
+display:flex;
+gap:10px;
+}
+
+input{
+width:100%;
+padding:13px;
+border-radius:15px;
+border:2px solid #ffd6e0;
+outline:none;
+font-size:15px;
+}
+
+.check-btn{
+margin-top:10px;
+width:100%;
+padding:13px;
+border:none;
+border-radius:15px;
+background:#ff85a2;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+.result{
+margin-top:10px;
+padding:10px;
+border-radius:12px;
+display:none;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+
+.item{
+padding:18px;
+background:white;
+border:2px solid #ffd6e0;
+border-radius:18px;
+text-align:center;
+cursor:pointer;
+transition:0.3s;
+}
+
+.item.active{
+border-color:#ff4d88;
+background:#fff0f5;
+transform:scale(1.03);
+}
+
+.item b{
+display:block;
+font-size:18px;
+margin-bottom:5px;
+}
+
+.bottom{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+background:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-radius:25px 25px 0 0;
+box-shadow:0 -5px 20px rgba(0,0,0,0.08);
+}
+
+.buy{
+background:#ff4d88;
+color:white;
+padding:14px 30px;
+border:none;
+border-radius:15px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.75);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:999;
+padding:20px;
+}
+
+.popup-box{
+background:white;
+width:100%;
+max-width:380px;
+border-radius:25px;
+padding:20px;
+text-align:center;
+animation:zoom .3s;
+}
+
+@keyframes zoom{
+from{
+transform:scale(.8);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+.qr{
+width:230px;
+height:230px;
+border-radius:15px;
+margin:15px auto;
+display:block;
+object-fit:cover;
+}
+
+.confirm{
+width:100%;
+padding:15px;
+background:#e40012;
+border:none;
+border-radius:15px;
+color:white;
+font-weight:bold;
+font-size:16px;
+cursor:pointer;
+margin-top:10px;
+}
+
+.close{
+margin-top:15px;
+display:inline-block;
+cursor:pointer;
+color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<div class="logo">🌸 Loktopup</div>
+
+<a class="telegram" href="https://t.me/tolki21" target="_blank">
+Telegram
+</a>
+</div>
+
+<div class="container">
+
+<div class="game-card">
+<img src="https://i.ibb.co/sJKL23K7/IMG-0203.webp">
+
+<div>
+<div class="game-title">Mobile Legends</div>
+<div style="font-size:13px;color:#666;">
+បញ្ចូល ID ឲ្យត្រឹមត្រូវ
+</div>
+</div>
+</div>
+
+<div class="section">
+
+<div class="title">
+1. ព័ត៌មានគណនី
+</div>
+
+<div class="inputs">
+<input type="number" id="uid" placeholder="User ID">
+<input type="number" id="zone" placeholder="Zone ID">
+</div>
+
+<button class="check-btn" onclick="checkName()">
+ពិនិត្យឈ្មោះ
+</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<div class="section">
+
+<div class="title">
+2. ជ្រើស Diamond
+</div>
+
+<div class="grid">
+
+<div class="item" onclick="selectPack(this,'86 Diamonds',1.39)">
+<b>86 💎</b>
+$1.39
+</div>
+
+<div class="item" onclick="selectPack(this,'172 Diamonds',2.75)">
+<b>172 💎</b>
+$2.75
+</div>
+
+<div class="item" onclick="selectPack(this,'257 Diamonds',3.70)">
+<b>257 💎</b>
+$3.70
+</div>
+
+<div class="item" onclick="selectPack(this,'706 Diamonds',9.69)">
+<b>706 💎</b>
+$9.69
+</div>
+
+</div>
+</div>
+</div>
+
+<div class="popup" id="popup">
+
+<div class="popup-box">
+
+<h2 style="color:#e40012;">
+ABA KHQR
+</h2>
+
+<h1 id="amount">
+$0.00
+</h1>
+
+<img class="qr" src="https://i.ibb.co/sJKL23K7/IMG-0203.webp">
+
+<div style="font-size:13px;color:#777;">
+ស្កេនដើម្បីបង់ប្រាក់
+</div>
+
+<button class="confirm" onclick="confirmOrder()">
+ខ្ញុំបានបង់រួច
+</button>
+
+<div class="close" onclick="closePopup()">
+បិទ
+</div>
+
+</div>
+</div>
+
+<div class="bottom">
+
+<div style="font-weight:bold;color:#ff4d88;font-size:20px;">
+<span id="price">$0.00</span>
+</div>
+
+<button class="buy" onclick="openPopup()">
+ទិញឥឡូវ
+</button>
+
+</div>
+
+<script>
+
+let selectedPrice=0;
+let selectedPack="";
+let playerName="";
+
+async function checkName(){
+
+const uid=document.getElementById('uid').value;
+const zone=document.getElementById('zone').value;
+
+if(!uid||!zone){
+alert('សូមបញ្ចូល ID');
+return;
+}
+
+const result=document.getElementById('result');
+
+result.style.display='block';
+result.innerHTML='កំពុងឆែក...';
+
+try{
+
+const res=await fetch(`https://api.isan.eu.org/nickname/ml?id=${uid}&zone=${zone}`);
+
+const data=await res.json();
+
+if(data.success){
+
+playerName=data.name;
+
+result.innerHTML='✅ '+data.name;
+result.style.background='#eafff1';
+result.style.color='#00a651';
+
+}else{
+
+result.innerHTML='❌ រកមិនឃើញ';
+result.style.background='#fff0f0';
+result.style.color='red';
+
+}
+
+}catch{
+
+result.innerHTML='API Error';
+
+}
+
+}
+
+function selectPack(el,name,price){
+
+document.querySelectorAll('.item').forEach(x=>{
+x.classList.remove('active');
+});
+
+el.classList.add('active');
+
+selectedPrice=price;
+selectedPack=name;
+
+document.getElementById('price').innerHTML='$'+price.toFixed(2);
+
+}
+
+function openPopup(){
+
+if(selectedPrice===0){
+alert('សូមជ្រើស Diamond');
+return;
+}
+
+document.getElementById('popup').style.display='flex';
+
+document.getElementById('amount').innerHTML='$'+selectedPrice.toFixed(2);
+
+}
+
+function closePopup(){
+
+document.getElementById('popup').style.display='none';
+
+}
+
+function confirmOrder(){
+
+alert(
+'ការបញ្ជាទិញជោគជ័យ\\n\\n'+
+'Player: '+(playerName||'Unknown')+
+'\\nPack: '+selectedPack+
+'\\nTotal: $'+selectedPrice
+);
+
+location.reload();
+
+}
+
+</script>
+
+</body>
+</html>
